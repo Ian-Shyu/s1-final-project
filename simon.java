@@ -89,7 +89,7 @@ public class simon extends JFrame implements ActionListener{
     ArrayList<String> colors = new ArrayList<String>();
     ArrayList<String> userColors = new ArrayList<String>();
 
-    public void random(){
+    public void randColor(){
         int colorIndex = (int)(Math.random() * 4) + 1;    
     
         if (colorIndex == 1) {
@@ -124,12 +124,14 @@ public class simon extends JFrame implements ActionListener{
 
 
     public boolean orderCheck() {
-        for (String i : colors) {
-            
+        for (int i = 0; i < colors.size(); i++){
+            if (!colors.get(i).equals(userColors.get(i))){
+                return false;
+            }
         }
-
         return true;
     }
+
     public int score(){
         return colors.size();
     }
