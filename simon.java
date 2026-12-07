@@ -1,7 +1,10 @@
+import java.util.Timer;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
+import java.util.TimerTask;
 
 public class simon extends JFrame implements ActionListener{
     private JButton yellowButton;
@@ -82,8 +85,9 @@ public class simon extends JFrame implements ActionListener{
 
         add(mainPanel);
         setVisible(true);
-
         round();
+
+
 
     }
     
@@ -192,17 +196,40 @@ public class simon extends JFrame implements ActionListener{
         return colors.size();
     }
 
+
     public void round(){
+        Timer timer = new Timer();
+
+        TimerTask task = new TimerTask() {
+            int count = colors.size();
+
+            @Override
+            public void run() {
+                if (count > 0) {
+                    
+                    System.out.println("Countdown: " + count);
+                    count--;
+                } else {
+                    System.out.println("Done!");
+                    timer.cancel(); // Stops the timer and terminates its thread
+                }
+            }
+        };
+
+        // Schedule task: 0ms initial delay, repeat every 1000ms (1 second)
+        timer.scheduleAtFixedRate(task, 1000, 1000);
         int time = score() + 1;
         randColor();
         displayColor();
         this.waitABeat(time * 1000);
+        
         while (orderCheck() == true){
             time = score() + 1;
             randColor();
             displayColor();
             this.waitABeat(time * 1000);
         }
+        
         System.out.println("You lost. Score: " + score());
 
     }
