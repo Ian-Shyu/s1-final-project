@@ -85,6 +85,7 @@ public class simon extends JFrame implements ActionListener{
 
         add(mainPanel);
         setVisible(true);
+        
         round();
 
 
@@ -112,28 +113,27 @@ public class simon extends JFrame implements ActionListener{
     }
 
     public void actionPerformed(ActionEvent e) {
-        // while (userColors.size() <= colors.size()){
-            if (e.getSource() == yellowButton) {
+        if (e.getSource() == yellowButton) {
                 userColors.add("yellow");
             }
-            else if (e.getSource() == blueButton) {
+        else if (e.getSource() == blueButton) {
                 userColors.add("blue");
             }
-            else if (e.getSource() == redButton) {
+        else if (e.getSource() == redButton) {
                 userColors.add("red");
             }
-            else if (e.getSource() == greenButton) {
+        else if (e.getSource() == greenButton) {
                 userColors.add("green");
             }
-            
-            if (userColors.size() == colors.size()) {
-                if (orderCheck()) {
-                    userColors.clear();
-                    randColor();
-                    displayColor();
+        
+        if (userColors.size() == colors.size()) {
+            if (orderCheck() == true) {
+                userColors.clear();
+                randColor();
+                displayColor();
             }
-            else {
-                System.out.println("You lost! Score: " + score());
+        else {
+            System.out.println("You lost! Score: " + score());
         }
     }
             // int index = userColors.size() - 1;
@@ -204,25 +204,27 @@ public class simon extends JFrame implements ActionListener{
         return colors.size() - 1;
     }
 
-
     public void round(){
-        // Timer timer = new Timer();
+        randColor();
+        displayColor();
+    }
+    public void round(){
+        Timer timer = new Timer();
+        TimerTask task = new TimerTask() {
+            int count = colors.size();
 
-        // TimerTask task = new TimerTask() {
-        //     int count = colors.size();
-
-        //     @Override
-        //     public void run() {
-        //         if (count > 0) {
+            @Override
+            public void run() {
+                if (count > 0) {
                     
-        //             System.out.println("Countdown: " + count);
-        //             count--;
-        //         } else {
-        //             System.out.println("Done!");
-        //             timer.cancel(); // Stops the timer and terminates its thread
-        //         }
-        //     }
-        // };
+                    System.out.println("Countdown: " + count);
+                    count--;
+                } else {
+                    System.out.println("Done!");
+                    timer.cancel(); // Stops the timer and terminates its thread
+                }
+            }
+        };
 
         // Schedule task: 0ms initial delay, repeat every 1000ms (1 second)
         // timer.scheduleAtFixedRate(task, 1000, 1000);
