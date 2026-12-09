@@ -112,7 +112,7 @@ public class simon extends JFrame implements ActionListener{
     }
 
     public void actionPerformed(ActionEvent e) {
-        while (userColors.size() <= colors.size()){
+        // while (userColors.size() <= colors.size()){
             if (e.getSource() == yellowButton) {
                 userColors.add("yellow");
             }
@@ -126,8 +126,16 @@ public class simon extends JFrame implements ActionListener{
                 userColors.add("green");
             }
             
+            if (userColors.size() == colors.size()) {
+                if (orderCheck()) {
+                    userColors.clear();
+                    randColor();
+                    displayColor();
+            }
+            else {
+                System.out.println("You lost! Score: " + score());
         }
-
+    }
             // int index = userColors.size() - 1;
 
             // if (!userColors.get(index).equals(colors.get(index))) {
@@ -188,47 +196,61 @@ public class simon extends JFrame implements ActionListener{
                 return false;
             }
         }
-        userColors.clear(); 
+
         return true;
     }
 
     public int score(){
-        return colors.size();
+        return colors.size() - 1;
     }
 
 
     public void round(){
-        Timer timer = new Timer();
+        // Timer timer = new Timer();
 
-        TimerTask task = new TimerTask() {
-            int count = colors.size();
+        // TimerTask task = new TimerTask() {
+        //     int count = colors.size();
 
-            @Override
-            public void run() {
-                if (count > 0) {
+        //     @Override
+        //     public void run() {
+        //         if (count > 0) {
                     
-                    System.out.println("Countdown: " + count);
-                    count--;
-                } else {
-                    System.out.println("Done!");
-                    timer.cancel(); // Stops the timer and terminates its thread
-                }
-            }
-        };
+        //             System.out.println("Countdown: " + count);
+        //             count--;
+        //         } else {
+        //             System.out.println("Done!");
+        //             timer.cancel(); // Stops the timer and terminates its thread
+        //         }
+        //     }
+        // };
 
         // Schedule task: 0ms initial delay, repeat every 1000ms (1 second)
-        timer.scheduleAtFixedRate(task, 1000, 1000);
+        // timer.scheduleAtFixedRate(task, 1000, 1000);
         int time = score() + 1;
         randColor();
         displayColor();
         this.waitABeat(time * 1000);
-        
+        orderCheck(); 
         while (orderCheck() == true){
             time = score() + 1;
             randColor();
             displayColor();
             this.waitABeat(time * 1000);
+            userColors.clear();
         }
+        // boolean wrong = false;
+        // while(wrong == false){
+        //     time = score() + 1;
+        //     randColor();
+        //     displayColor();
+        //     this.waitABeat(time * 1000);
+        //     System.out.println(userColors);
+        //     if(orderCheck() == false){
+        //         wrong = true;
+        //     }
+        //     userColors.clear();
+
+        // }
         
         System.out.println("You lost. Score: " + score());
 
