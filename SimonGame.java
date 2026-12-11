@@ -45,4 +45,5 @@ public class SimonGame {
 
     return true;
 }
+
 }
