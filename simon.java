@@ -506,4 +506,3 @@ public class simon extends JFrame implements ActionListener {
 }
 
 
-
